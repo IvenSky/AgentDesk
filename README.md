@@ -2,7 +2,7 @@
 
 [中文说明](#中文说明) · [Downloads / 下载](https://github.com/IvenSky/AgentDesk/releases)
 
-**One local workspace for AI coding agents.** AgentDesk is a free macOS dashboard for discovering tools, dispatching serial or parallel tasks, reading supported account snapshots, and tracking subscriptions locally. Use your own existing AI tools and provider accounts; AgentDesk does not resell model access.
+**One control center for multiple AI agents.** AgentDesk is a free, local macOS workspace for discovering and configuring different AI agent tools, coordinating serial and parallel workflows, scheduling tasks, reviewing execution logs, and tracking available usage and subscription information. Claude Code, Codex, Ollama and custom CLIs can be configured independently; the scheduler is not tied to a single model provider. Desktop-only tools can be managed and launched, but are not automatically dispatched without an execution interface. Use your existing accounts and model configurations; AgentDesk does not resell model access.
 
 > **Early beta (v1.0.0-beta.1):** Tested on an Apple Silicon Mac. The distributed application is ad-hoc signed, not Developer ID signed or Apple notarized. macOS may reject launch. Do not disable Gatekeeper or other security protections. A notarized release is planned after beta validation.
 
@@ -12,7 +12,7 @@
 - Read Codex account/usage windows when exposed by the CLI; read Claude Code authentication status when supported; list available Ollama models.
 - Record subscription costs and renewal dates locally. No transactions or automatic billing modifications.
 
-The core scheduler passed 20 isolated local acceptance checks on an Apple Silicon Mac. Actual two-agent synthetic hand-off succeeded, including a second run through the native window. Codex response latency varied significantly; actual results depend on provider, CLI version and connectivity. Intel is included in the universal build but has not yet been tested on real Intel hardware. Gemini, all supported configurations, model invocation, and unattended production operations have not been exhaustively verified. This beta is for evaluation; it does not yet perform automatic PR approvals, usage-aware model routing or autonomous code merge.
+The core scheduler passed 20 isolated local acceptance checks on an Apple Silicon Mac. A synthetic Claude Code → Codex task was one example of a working two-agent serial hand-off, including a second run through the native window. The orchestration system also passed independent parallel and local custom-CLI tests. Codex response latency varied significantly; actual results depend on provider, CLI version and connectivity. Intel is included in the universal build but has not yet been tested on real Intel hardware. Gemini, all supported configurations, model invocation, and unattended production operations have not been exhaustively verified. This beta is for evaluation; it does not yet perform automatic PR approvals, usage-aware model routing or autonomous code merge.
 
 ## Installation
 1. Download the ZIP from the selected prerelease's Assets. Check its SHA-256 against the release checksum.
@@ -32,11 +32,13 @@ This is a binary distribution repository. The app is not represented as an open-
 
 ## 中文说明
 
-**AgentDesk 是一个免费、本地运行的 macOS AI Agent 工作台。**
+**AgentDesk 是一个免费、本地运行的 macOS 多 Agent 统一调度工作台。**
+
+统一发现和配置不同 Agent，将任务按顺序交接、并行派发或定时执行，集中记录运行结果和可用套餐信息。Claude Code、Codex、Ollama 及自定义 CLI 可以作为不同执行工具接入，不绑定单一模型服务商。仅有桌面界面的应用可以管理和打开，但没有执行接口时不能自动调度。
 
 当前支持发现已安装的 Agent 工具，串行交接、并行调度、单次／每日／每周计划、暂停恢复及取消；记录本地运行结果；读取 Codex CLI 暴露的额度窗口和 Claude Code 登录状态；查询 Ollama 模型；手工记录订阅及续费日期。
 
-**内测提醒：** v1.0.0-beta.1 只是早期测试版。Mac mini Apple Silicon 上已通过 20 项隔离验收及真实双 Agent 虚构任务交接；尚未在真实 Intel Mac 上验证。Codex 延迟有波动，智谱套餐额度、真实账单自动同步及 PR 审查合并门禁尚未实现。此版本为 ad hoc 签名，未经 Apple 公证，系统可能阻止打开。请不要关闭 Gatekeeper；若受阻可等待正式公证版。
+**内测提醒：** v1.0.0-beta.1 只是早期测试版。Mac mini Apple Silicon 上已通过 20 项隔离验收及真实 Claude Code → Codex 虚构任务交接（作为一种调度示例）；尚未在真实 Intel Mac 上验证。Codex 延迟有波动，智谱套餐额度、真实账单自动同步及 PR 审查合并门禁尚未实现。此版本为 ad hoc 签名，未经 Apple 公证，系统可能阻止打开。请不要关闭 Gatekeeper；若受阻可等待正式公证版。
 
 从 [Releases](https://github.com/IvenSky/AgentDesk/releases) 下载安装包，核对 SHA-256；解压至「应用程序」，先运行本机自检，再使用虚构数据测试。安装包内含第三方许可声明。
 
